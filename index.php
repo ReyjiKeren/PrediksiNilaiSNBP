@@ -17,6 +17,47 @@
             margin: 0;
             padding: 0;
         }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-slide-up {
+            animation: fadeSlideUp 0.28s ease-out forwards;
+        }
+
+        .btn-mulai {
+            background-color: #22c55e;
+            color: #ffffff;
+            border: none;
+            border-radius: 0.75rem;
+            padding: 0.875rem 2.5rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(34, 197, 94, 0.35);
+            transition: background-color 0.2s, transform 0.15s;
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .btn-mulai:hover {
+            background-color: #16a34a;
+            transform: translateY(-1px);
+        }
+
+        .btn-mulai:active {
+            background-color: #15803d;
+            transform: translateY(0);
+        }
     </style>
 </head>
 <body>
@@ -26,7 +67,32 @@
 
         <div class="absolute inset-0 bg-black/60"></div>
 
-        <div class="relative z-10 w-full max-w-2xl mx-4 bg-white rounded-2xl p-6 sm:p-10 shadow-2xl">
+        <!-- Bagian Pembuka -->
+        <div id="opening-screen" class="relative z-10 w-full max-w-md mx-4 bg-white rounded-2xl p-8 sm:p-10 shadow-2xl text-center fade-slide-up">
+            <h1 style="color: #15803d; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.08em; margin: 0;">
+                TRACER STUDY
+            </h1>
+
+            <div style="margin: 1.5rem auto; display: flex; justify-content: center;">
+                <img src="./img/logo.png" alt="Logo SMK Taruna Bangsa"
+                    style="width: 120px; height: 120px; object-fit: contain;">
+            </div>
+
+            <h2 style="color: #1f2937; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.04em; margin: 0 0 1.75rem 0;">
+                SMK TARUNA BANGSA
+            </h2>
+
+            <button type="button" id="btn-mulai" class="btn-mulai">
+                MULAI
+            </button>
+
+            <p style="color: #6b7280; font-size: 0.8rem; font-weight: 500; margin: 1.75rem 0 0 0;">
+                Powered by RPL 2 26/27
+            </p>
+        </div>
+
+        <!-- Bagian Pilih Jurusan -->
+        <div id="jurusan-screen" class="relative z-10 w-full max-w-2xl mx-4 bg-white rounded-2xl p-6 sm:p-10 shadow-2xl fade-slide-up" style="display: none;">
 
             <h1 class="text-center text-gray-800 text-2xl sm:text-3xl font-bold mb-6 sm:mb-10 tracking-wide">
                 Pilih Jurusan Anda
@@ -61,6 +127,13 @@
 
             </div>
 
+            <div style="text-align: center; margin-top: 1.75rem;">
+                <button type="button" id="btn-kembali-pembuka"
+                    style="background: none; border: none; color: #6b7280; font-size: 0.875rem; font-weight: 500; cursor: pointer;">
+                    &larr; Kembali
+                </button>
+            </div>
+
         </div>
 
     </section>
@@ -68,6 +141,45 @@
     <?php include __DIR__ . '/components/loading.php'; ?>
 
     <script>
+        (function() {
+            var openingScreen = document.getElementById('opening-screen');
+            var jurusanScreen = document.getElementById('jurusan-screen');
+            var btnMulai = document.getElementById('btn-mulai');
+            var btnKembali = document.getElementById('btn-kembali-pembuka');
+
+            function showJurusanScreen() {
+                if (openingScreen) openingScreen.style.display = 'none';
+                if (jurusanScreen) jurusanScreen.style.display = 'block';
+            }
+
+            function showOpeningScreen() {
+                if (jurusanScreen) jurusanScreen.style.display = 'none';
+                if (openingScreen) openingScreen.style.display = 'block';
+            }
+
+            if (window.location.hash === '#jurusan') {
+                showJurusanScreen();
+            }
+
+            if (btnMulai) {
+                btnMulai.addEventListener('click', function() {
+                    showJurusanScreen();
+                    if (history.replaceState) {
+                        history.replaceState(null, '', '#jurusan');
+                    }
+                });
+            }
+
+            if (btnKembali) {
+                btnKembali.addEventListener('click', function() {
+                    showOpeningScreen();
+                    if (history.replaceState) {
+                        history.replaceState(null, '', window.location.pathname + window.location.search);
+                    }
+                });
+            }
+        })();
+
         document.querySelectorAll('.jurusan-link').forEach(function(link) {
             link.addEventListener('click', function(e) {
                 var jurusan = this.getAttribute('data-jurusan');
