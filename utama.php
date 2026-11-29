@@ -39,10 +39,11 @@
                     </div>
                 </a>  
             <br>
-            <a href="index.php" class="block group">
+            <a href="index.php" class="block group" onclick="if(!event.ctrlKey && !event.metaKey && !event.shiftKey && window.showLoadingOverlay){ window.showLoadingOverlay('Membuka pilihan jurusan...', 'Mohon tunggu sebentar'); }">
                     <div class="w-42 h-32 bg-blue-500 rounded-xl flex flex-col items-center justify-center shadow-lg transform group-hover:scale-105 transition-all duration-300">
                         <span class="text-white text-2xl font-bold">SNBP</span>
                     </div>
-                </a>  
+                </a>
+    <?php include __DIR__ . '/components/loading.php'; ?>
 </body>
 </html>

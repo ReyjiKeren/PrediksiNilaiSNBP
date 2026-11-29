@@ -65,11 +65,16 @@
 
     </section>
 
+    <?php include __DIR__ . '/components/loading.php'; ?>
+
     <script>
         document.querySelectorAll('.jurusan-link').forEach(function(link) {
-            link.addEventListener('click', function() {
+            link.addEventListener('click', function(e) {
                 var jurusan = this.getAttribute('data-jurusan');
                 if (!jurusan) return;
+                if (!e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+                    window.showLoadingOverlay('Membuka jurusan ' + jurusan + '...', 'Mohon tunggu sebentar');
+                }
                 var url = 'catat_viewer.php?jurusan=' + encodeURIComponent(jurusan) + '&async=1';
                 if (navigator.sendBeacon) {
                     navigator.sendBeacon(url);

@@ -200,10 +200,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </section>
 
+    <?php include __DIR__ . '/components/loading.php'; ?>
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form');
+            const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
             const namaInput = document.getElementById('input_nama');
             const inputs = [namaInput, ...Array.from(document.querySelectorAll('form input[name^="semester"]'))];
+
+            function startSubmitLoading() {
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Memproses...';
+                }
+                if (window.showLoadingOverlay) {
+                    window.showLoadingOverlay('Menghitung prediksi nilai...', 'Mohon tunggu sebentar');
+                }
+            }
+
+            if (form) {
+                form.addEventListener('submit', startSubmitLoading);
+            }
+
+            window.addEventListener('pageshow', function() {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Prediksi Nilai';
+                }
+            });
+
             inputs.forEach((input, index) => {
                 input.addEventListener('keydown', function(e) {
                     if (e.key === 'Enter') {
@@ -212,6 +238,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             inputs[index + 1].focus();
                             inputs[index + 1].select();
                         } else {
+                            startSubmitLoading();
                             this.form.submit();
                         }
                     }
