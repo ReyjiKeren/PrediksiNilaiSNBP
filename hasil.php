@@ -687,7 +687,7 @@ $base_url = "hasil.php?jurusan=" . urlencode($jurusan)
                             </div>
                             <select id="mobilePTNSelect"
                                 class="mobile-ptn-select"
-                                onchange="if(this.value) window.location.href=this.value">
+                                onchange="if(this.value){ if(window.showLoadingOverlay){ window.showLoadingOverlay('Memuat data universitas...', 'Mohon tunggu sebentar'); } window.location.href=this.value; }">
                                 <option value="" disabled <?= empty($ptn_dipilih) ? 'selected' : '' ?>>-- Pilih Universitas --</option>
                                 <?php foreach ($daftar_ptn as $slug => $ptn): ?>
                                     <option value="<?= $base_url ?>&ptn=<?= urlencode($slug) ?>"
@@ -1572,7 +1572,22 @@ $base_url = "hasil.php?jurusan=" . urlencode($jurusan)
             }
         });
 
+        var daftarPTNNav = document.getElementById('daftarPTNNav');
+        if (daftarPTNNav) {
+            daftarPTNNav.addEventListener('click', function (e) {
+                var item = e.target.closest('.ptn-item');
+                if (!item) return;
+                if (!e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0 && window.showLoadingOverlay) {
+                    var namaEl = item.querySelector('.ptn-name');
+                    var namaPTN = namaEl ? namaEl.textContent.trim() : 'universitas';
+                    window.showLoadingOverlay('Memuat ' + namaPTN + '...', 'Mohon tunggu sebentar');
+                }
+            });
+        }
+
     </script>
+
+    <?php include __DIR__ . '/components/loading.php'; ?>
 
 </body>
 
