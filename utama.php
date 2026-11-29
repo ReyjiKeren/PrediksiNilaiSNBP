@@ -7,6 +7,7 @@
     <link href="./src/output.css" rel="stylesheet">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
@@ -20,7 +21,7 @@
 <body>
     
     <section class="relative min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat"
-        style="background-image: url('./img/bgtb.png');">
+        style="background-image: url('./img/bgtb.webp');">
 
         <div class="absolute inset-0 bg-black/60"></div>
 

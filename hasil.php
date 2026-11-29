@@ -578,7 +578,7 @@ $base_url = "hasil.php?jurusan=" . urlencode($jurusan)
 <body>
 
     <section class="section-wrapper"
-        style="background-image: url('./img/bgtb.png'); background-size: cover; background-position: center; background-repeat: no-repeat; min-height: 100vh; position: relative; display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem;">
+        style="background-image: url('./img/bgtb.webp'); background-size: cover; background-position: center; background-repeat: no-repeat; min-height: 100vh; position: relative; display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem;">
 
         <div style="position: absolute; inset: 0; background-color: rgba(0,0,0,0.72);"></div>
 

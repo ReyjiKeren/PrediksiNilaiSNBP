@@ -8,6 +8,7 @@
     <link href="./src/output.css" rel="stylesheet">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
@@ -21,7 +22,7 @@
 <body>
 
     <section class="relative min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat"
-        style="background-image: url('./img/bgtb.png');">
+        style="background-image: url('./img/bgtb.webp');">
 
         <div class="absolute inset-0 bg-black/60"></div>
 
@@ -33,26 +34,26 @@
 
             <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
 
-                <!-- Link diarahkan ke catat_viewer.php agar aktivitas tercatat di database -->
-                <a href="catat_viewer.php?jurusan=RPL" class="block group shrink-0">
+                <!-- Link langsung ke nilai.php agar perpindahan halaman instan; pencatatan viewer dikirim asinkron -->
+                <a href="nilai.php?jurusan=RPL" data-jurusan="RPL" class="jurusan-link block group shrink-0">
                     <div class="w-28 h-28 sm:w-32 sm:h-32 bg-orange-500 rounded-2xl flex flex-col items-center justify-center shadow-lg transform group-hover:scale-105 transition-all duration-300" style="width: 8rem; height: 8rem; min-width: 8rem; min-height: 8rem;">
                         <span class="text-white text-2xl sm:text-3xl font-bold">RPL</span>
                     </div>
                 </a>
 
-                <a href="catat_viewer.php?jurusan=TKR" class="block group shrink-0">
+                <a href="nilai.php?jurusan=TKR" data-jurusan="TKR" class="jurusan-link block group shrink-0">
                     <div class="w-28 h-28 sm:w-32 sm:h-32 bg-red-500 rounded-2xl flex flex-col items-center justify-center shadow-lg transform group-hover:scale-105 transition-all duration-300" style="width: 8rem; height: 8rem; min-width: 8rem; min-height: 8rem;">
                         <span class="text-white text-2xl sm:text-3xl font-bold">TKR</span>
                     </div>
                 </a>
 
-                <a href="catat_viewer.php?jurusan=TITL" class="block group shrink-0">
+                <a href="nilai.php?jurusan=TITL" data-jurusan="TITL" class="jurusan-link block group shrink-0">
                     <div class="w-28 h-28 sm:w-32 sm:h-32 bg-blue-500 rounded-2xl flex flex-col items-center justify-center shadow-lg transform group-hover:scale-105 transition-all duration-300" style="width: 8rem; height: 8rem; min-width: 8rem; min-height: 8rem;">
                         <span class="text-white text-2xl sm:text-3xl font-bold">TITL</span>
                     </div>
                 </a>
 
-                <a href="catat_viewer.php?jurusan=TAV" class="block group shrink-0">
+                <a href="nilai.php?jurusan=TAV" data-jurusan="TAV" class="jurusan-link block group shrink-0">
                     <div class="w-28 h-28 sm:w-32 sm:h-32 bg-yellow-400 rounded-2xl flex flex-col items-center justify-center shadow-lg transform group-hover:scale-105 transition-all duration-300" style="width: 8rem; height: 8rem; min-width: 8rem; min-height: 8rem;">
                         <span class="text-white text-2xl sm:text-3xl font-bold text-gray-900">TAV</span>
                     </div>
@@ -63,6 +64,21 @@
         </div>
 
     </section>
+
+    <script>
+        document.querySelectorAll('.jurusan-link').forEach(function(link) {
+            link.addEventListener('click', function() {
+                var jurusan = this.getAttribute('data-jurusan');
+                if (!jurusan) return;
+                var url = 'catat_viewer.php?jurusan=' + encodeURIComponent(jurusan) + '&async=1';
+                if (navigator.sendBeacon) {
+                    navigator.sendBeacon(url);
+                } else {
+                    fetch(url, { method: 'POST', keepalive: true }).catch(function() {});
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>

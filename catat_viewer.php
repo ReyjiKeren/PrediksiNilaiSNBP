@@ -27,6 +27,12 @@ $stmt->bind_param("s", $jurusan);
 $stmt->execute();
 $stmt->close();
 
+// Jika dipanggil secara asinkron (background tracking), kembalikan 204 tanpa redirect
+if (isset($_GET['async']) && $_GET['async'] === '1') {
+    http_response_code(204);
+    exit;
+}
+
 // Redirect ke nilai.php dengan membawa parameter jurusan
 header('Location: nilai.php?jurusan=' . urlencode($jurusan));
 exit;
