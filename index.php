@@ -87,9 +87,12 @@
                 MULAI
             </button>
 
-            <p style="color: #6b7280; font-size: 0.8rem; font-weight: 500; margin: 1.75rem 0 0 0;">
-                Powered by RPL 2 26/27
-            </p>
+            <div style="margin-top: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.2rem;">
+                <span style="color: #9ca3af; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;">Powered by</span>
+                <span style="color: #374151; font-size: 0.95rem; font-weight: 600;">RPL 2 26/27</span>
+                <span style="color: #9ca3af; font-size: 0.75rem;">&amp;</span>
+                <span style="color: #374151; font-size: 0.9rem; font-weight: 500;">Giri Priyono, S.Pd, M.M.</span>
+            </div>
         </div>
 
         <!-- Bagian Pilih Jurusan -->
