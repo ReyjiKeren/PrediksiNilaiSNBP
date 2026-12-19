@@ -27,9 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($nilai as $key => $val) {
         $input = trim($_POST[$key] ?? '');
         
-        // Batasi maksimal 4 karakter jika dikirim melebihinya
-        if (strlen($input) > 4) {
-            $input = substr($input, 0, 4);
+        // Batasi maksimal 5 karakter jika dikirim melebihinya
+        if (strlen($input) > 5) {
+            $input = substr($input, 0, 5);
         }
 
         $nilai[$key] = $input;
@@ -169,8 +169,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </label>
 
                         <input type="number"
-                            maxlength="4"
-                            oninput="if(this.value.length > 4) this.value = this.value.slice(0, 4);"
+                            maxlength="5"
+                            oninput="if(this.value.length > 5) this.value = this.value.slice(0, 5);"
                             name="<?= $name ?>"
                             placeholder="Masukkan nilai rata-rata <?= $label ?>"
                             step="0.01"
