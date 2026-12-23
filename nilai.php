@@ -33,22 +33,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $nilai[$key] = $input;
+        $numericInput = str_replace(',', '.', $input);
 
         if ($input === '') {
             $errors[$key] = 'Nilai tidak boleh kosong.';
-        } elseif (!is_numeric($input)) {
+        } elseif (!is_numeric($numericInput)) {
             $errors[$key] = 'Nilai harus berupa angka.';
-        } elseif ((float) $input < 0 || (float) $input > 100) {
+        } elseif ((float) $numericInput < 0 || (float) $numericInput > 100) {
             $errors[$key] = 'Nilai harus antara 0 dan 100.';
         }
     }
 
     if (empty($errors)) {
-        $total = (float) $nilai['semester1'] +
-            (float) $nilai['semester2'] +
-            (float) $nilai['semester3'] +
-            (float) $nilai['semester4'] +
-            (float) $nilai['semester5'];
+        $total = (float) str_replace(',', '.', $nilai['semester1']) +
+            (float) str_replace(',', '.', $nilai['semester2']) +
+            (float) str_replace(',', '.', $nilai['semester3']) +
+            (float) str_replace(',', '.', $nilai['semester4']) +
+            (float) str_replace(',', '.', $nilai['semester5']);
 
         $rata_rata = $total / 5;
 
@@ -168,12 +169,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <?= htmlspecialchars($label) ?>
                         </label>
 
-                        <input type="number"
+                        <input type="text"
+                            inputmode="numeric"
                             maxlength="5"
-                            oninput="if(this.value.length > 5) this.value = this.value.slice(0, 5);"
                             name="<?= $name ?>"
-                            placeholder="Masukkan nilai rata-rata <?= $label ?>"
-                            step="0.01"
+                            placeholder="Contoh: 88,75 (ketik 8875)"
                             value="<?= htmlspecialchars($nilai[$name]) ?>"
                             class="w-full h-11 px-4 text-base rounded-xl border text-gray-800 placeholder-gray-400 outline-none transition
                                <?= $hasError
@@ -208,7 +208,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             const form = document.querySelector('form');
             const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
             const namaInput = document.getElementById('input_nama');
-            const inputs = [namaInput, ...Array.from(document.querySelectorAll('form input[name^="semester"]'))];
+            const semesterInputs = Array.from(document.querySelectorAll('form input[name^="semester"]'));
+            const inputs = [namaInput, ...semesterInputs];
+
+            // Format otomatis input nilai: 4 digit (xxxx) menjadi xx,xx
+            semesterInputs.forEach((input) => {
+                input.addEventListener('input', function() {
+                    const digits = this.value.replace(/\D/g, '').slice(0, 4);
+                    if (digits.length > 2) {
+                        this.value = digits.slice(0, 2) + ',' + digits.slice(2);
+                    } else {
+                        this.value = digits;
+                    }
+                });
+            });
 
             function startSubmitLoading() {
                 if (submitBtn) {
