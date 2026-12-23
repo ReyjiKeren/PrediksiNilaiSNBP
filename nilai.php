@@ -37,8 +37,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($input === '') {
             $errors[$key] = 'Nilai tidak boleh kosong.';
-        } elseif (!is_numeric($numericInput)) {
+        } elseif (preg_match('/[^0-9.,]/', $input)) {
             $errors[$key] = 'Nilai harus berupa angka.';
+        } elseif (!preg_match('/^\d{2}[.,]\d{2}$/', $input)) {
+            $errors[$key] = 'Format nilai harus lengkap (contoh: 88,75).';
         } elseif ((float) $numericInput < 0 || (float) $numericInput > 100) {
             $errors[$key] = 'Nilai harus antara 0 dan 100.';
         }
