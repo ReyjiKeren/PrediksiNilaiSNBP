@@ -173,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             inputmode="numeric"
                             maxlength="5"
                             name="<?= $name ?>"
-                            placeholder="Contoh: 88,75 (ketik 8875)"
+                            placeholder="Contoh: 88,75"
                             value="<?= htmlspecialchars($nilai[$name]) ?>"
                             class="w-full h-11 px-4 text-base rounded-xl border text-gray-800 placeholder-gray-400 outline-none transition
                                <?= $hasError
